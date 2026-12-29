@@ -52,8 +52,8 @@
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 41.3539,
-        "longitude": 14.8233
+        "latitude": 41.35572,
+        "longitude": 14.81035
       },
       "aggregateRating": {
         "@type": "AggregateRating",
@@ -137,6 +137,7 @@
                     <li><a href="#hero">Home</a></li>
                     <li><a href="#about">Chi Sono</a></li>
                     <li><a href="#services">Servizi</a></li>
+                    <li><a href="#recensioni">Recensioni</a></li>
                     <li><a href="#visit">Prima Visita</a></li>
                     <li><a href="#faq">FAQ</a></li>
                     <li><a href="#contact">Contatti</a></li>
@@ -162,8 +163,11 @@
     <main id="main-content">
         <section id="hero">
             <div class="container">
-                <img src="DrGianvitoFerrara.webp" alt="Ritratto del Dr. Gianvito Ferrara, dentista a Circello"
-                    class="profile-photo" width="1024" height="1024" fetchpriority="high">
+                <img src="DrGianvitoFerrara.webp"
+                    srcset="DrGianvitoFerrara-440.webp 440w, DrGianvitoFerrara-880.webp 880w, DrGianvitoFerrara.webp 1024w"
+                    sizes="(max-width: 768px) 180px, 220px"
+                    alt="Ritratto del Dr. Gianvito Ferrara, dentista a Circello"
+                    class="profile-photo" width="1024" height="1024" fetchpriority="high" decoding="async">
                 <div class="hero-text">
                     <h2>Il tuo sorriso, la mia passione.</h2>
                     <p>Con competenza e tecnologie all'avanguardia, mi prendo cura della salute e della bellezza del tuo
@@ -229,6 +233,7 @@
                         <h3>Estetica Dentale</h3>
                         <p>Trattamenti avanzati per migliorare l'aspetto del tuo sorriso, come sbiancamento e faccette
                             dentali.</p>
+                        <a class="service-link" href="estetica-dentale.html">Scopri come funziona →</a>
                     </div>
                     <div class="service-item">
                         <h3>Implantologia Moderna</h3>
@@ -246,16 +251,19 @@
                         <h3>Igiene e Prevenzione</h3>
                         <p>Programmi personalizzati di igiene orale professionale per mantenere la salute di denti e
                             gengive.</p>
+                        <a class="service-link" href="igiene-e-prevenzione.html">Scopri come funziona →</a>
                     </div>
                     <div class="service-item">
                         <h3>Digital Check-Up</h3>
                         <p>Utilizziamo tecnologie digitali per una diagnosi precisa e completa dello stato di salute
                             della tua bocca.</p>
+                        <a class="service-link" href="digital-check-up.html">Scopri come funziona →</a>
                     </div>
                     <div class="service-item">
                         <h3>Odontoiatria Generale</h3>
                         <p>Cure complete per tutta la famiglia, dalle otturazioni alle terapie canalari, con un
                             approccio conservativo.</p>
+                        <a class="service-link" href="odontoiatria-generale.html">Scopri come funziona →</a>
                     </div>
                 </div>
             </div>
@@ -266,7 +274,7 @@
                 <h2>Cosa dicono i pazienti</h2>
                 <div class="reviews-box">
                     <p class="rating-line">
-                        <span class="rating-value">5,0</span>
+                        <span class="rating-value" id="rating-value">5,0</span>
                         <span class="stars" role="img" aria-label="Valutazione 5 stelle su 5">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -274,7 +282,7 @@
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                         </span>
-                        <span class="rating-count">su 16 recensioni Google</span>
+                        <span class="rating-count" id="rating-count">su 16 recensioni Google</span>
                     </p>
                     <ul class="review-quotes">
                         <li>“Il dottore è molto bravo, professionale e attento alle esigenze del paziente.”</li>
@@ -513,6 +521,24 @@
         }
         setScrollMargin();
         window.addEventListener('resize', setScrollMargin);
+
+        // Aggiorna punteggio e numero di recensioni da rating.json (file aggiornato
+giornalmente da GitHub Actions).
+        // Richiesta first-party: nessun cookie, nessun servizio esterno, nessun tracciamento.
+        fetch('rating.json', { cache: 'no-store' })
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+                if (!data) return;
+                const valueEl = document.getElementById('rating-value');
+                const countEl = document.getElementById('rating-count');
+                if (valueEl && data.ratingValue) {
+                    valueEl.textContent = Number(data.ratingValue).toFixed(1).replace('.', ',');
+                }
+                if (countEl && data.reviewCount) {
+                    countEl.textContent = 'su ' + data.reviewCount + ' recensioni Google';
+                }
+            })
+            .catch(() => {});
 
         // Aggiorna l'anno automaticamente quando il footer è caricato
         document.addEventListener('DOMContentLoaded', () => {
