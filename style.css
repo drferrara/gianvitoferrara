@@ -80,7 +80,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.fade-in-section {
+/* L'animazione si applica solo se JS è attivo (classe "js" su <html>):
+   senza JavaScript i contenuti restano visibili. */
+html.js .fade-in-section {
   opacity: 0;
   transform: translateY(20px);
   transition:
@@ -89,7 +91,7 @@ body {
   will-change: opacity, visibility;
 }
 
-.fade-in-section.visible {
+html.js .fade-in-section.visible {
   opacity: 1;
   transform: none;
 }
@@ -322,6 +324,21 @@ section h2::after {
 .service-item p {
   font-size: 1em;
   color: var(--text-color-light);
+}
+
+.service-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--primary-color);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid rgba(0, 168, 204, 0.4);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.service-link:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
 }
 
 /* Prima visita: percorso in 4 passi */
@@ -902,5 +919,135 @@ footer a:hover {
     justify-content: flex-start;
     align-items: center;
     padding: 0 60px 0 20px;
+  }
+}
+
+/* Pagine servizio (implantologia, ortodonzia invisibile) */
+.breadcrumb {
+  max-width: 800px;
+  margin: 0 auto 10px;
+  font-size: 0.95em;
+  color: var(--text-color-light);
+}
+
+.breadcrumb a {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.service-page .lead {
+  max-width: 780px;
+  margin: -20px auto 0;
+  text-align: center;
+  font-size: 1.12em;
+  color: var(--text-color-light);
+}
+
+.service-page .content-block {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.service-page .content-block p {
+  margin-bottom: 16px;
+  color: var(--text-color-light);
+}
+
+.service-page .content-block h3 {
+  color: var(--primary-color);
+  font-size: 1.25em;
+  margin: 25px 0 10px;
+}
+
+.check-list {
+  max-width: 800px;
+  margin: 0 auto 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 10px;
+  color: var(--text-color-light);
+}
+
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.related-grid a {
+  display: block;
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 22px 25px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: var(--box-shadow-light);
+  text-decoration: none;
+  color: var(--primary-color);
+  font-weight: 700;
+  transition: var(--transition-standard);
+}
+
+.related-grid a:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--box-shadow-dark);
+}
+
+.related-grid span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.95em;
+  color: var(--text-color-light);
+  margin-top: 6px;
+}
+
+/* Focus visibile da tastiera */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Rispetta la preferenza di chi riduce le animazioni */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within,
+  body {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html.js .fade-in-section {
+    opacity: 1;
+    transform: none;
   }
 }
