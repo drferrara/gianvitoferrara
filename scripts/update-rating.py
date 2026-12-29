@@ -56,12 +56,17 @@ def fetch_place(api_key: str) -> dict:
 def main() -> int:
     api_key = os.environ.get("GOOGLE_PLACES_API_KEY", "").strip()
     if not api_key:
-        print("GOOGLE_PLACES_API_KEY non impostata: nessun aggiornamento.", file=sys.stderr)
-        return 0
+        print("ERRORE: secret GOOGLE_PLACES_API_KEY mancante.", file=sys.stderr)
+        return 1
 
     place = fetch_place(api_key)
     rating = float(place["rating"])
     count = int(place["userRatingCount"])
+    print(
+        f"Trovato: {place.get('displayName', {}).get('text', '')} | "
+        f"{place.get('formattedAddress', '')} | {place.get('nationalPhoneNumber', '')}"
+    )
+    print(f"Google riporta: {rating}/5, {count} recensioni")
     today = date.today().isoformat()
 
     rating_path = ROOT / "rating.json"
