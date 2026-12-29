@@ -5,6 +5,12 @@ on:
     # Ogni giorno alle 05:30 UTC (06:30 / 07:30 in Italia)
     - cron: "30 5 * * *"
   workflow_dispatch: {}
+  # Permette di testare subito le modifiche a script/workflow
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update-rating.py"
+      - ".github/workflows/update-rating.yml"
 
 permissions:
   contents: write
